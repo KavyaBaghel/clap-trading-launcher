@@ -1,0 +1,39 @@
+{
+  "audio": {
+    "sample_rate": 16000,
+    "block_ms": 40,
+    "clap_threshold": 0.55,
+    "min_seconds_between_claps": 0.18,
+    "gesture_window_seconds": 2.0,
+    "cooldown_seconds": 3.0
+  },
+  "gestures": {
+    "one_clap": {
+      "name": "TradingView PowerShell",
+      "urls": [],
+      "apps": [],
+      "powershell_commands": [],
+      "powershell_scripts": [
+        "open_tradingview_debug.ps1"
+      ]
+    },
+    "two_claps": {
+      "name": "TradingView PowerShell",
+      "urls": [],
+      "apps": [],
+      "powershell_commands": [],
+      "powershell_scripts": [
+        "open_tradingview_debug.ps1"
+      ]
+    },
+    "three_claps": {
+      "name": "Assassin's Creed III Remastered + Spotify",
+      "urls": [],
+      "apps": [],
+      "powershell_commands": [],
+      "powershell_scripts": [
+        "open_game_spotify.ps1"
+      ]
+    }
+  }
+}
