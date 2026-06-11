@@ -25,15 +25,6 @@
       "powershell_scripts": [
         "open_tradingview_debug.ps1"
       ]
-    },
-    "three_claps": {
-      "name": "Assassin's Creed III Remastered + Spotify",
-      "urls": [],
-      "apps": [],
-      "powershell_commands": [],
-      "powershell_scripts": [
-        "open_game_spotify.ps1"
-      ]
     }
   }
 }

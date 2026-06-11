@@ -134,7 +134,7 @@ def listen_for_claps(config: dict[str, Any]) -> None:
     cooldown_until = 0.0
 
     print("Listening for claps...")
-    print("One/two claps open the trading setup. Three claps opens the game.")
+    print("One/two claps open the trading workspace. Other clap counts are ignored unless configured.")
     print("Press Ctrl+C to stop.")
 
     def on_audio(indata: np.ndarray, frames: int, callback_time: Any, status: sd.CallbackFlags) -> None:
