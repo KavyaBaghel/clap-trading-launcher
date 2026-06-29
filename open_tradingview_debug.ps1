@@ -133,6 +133,10 @@ function Open-ClaudeDesktop {
 }
 
 function Open-ZenBrowser {
+    param(
+        [string]$Url = ""
+    )
+
     Write-Host "Opening Zen Browser..."
 
     $zenCandidates = @(
@@ -146,17 +150,81 @@ function Open-ZenBrowser {
         Select-Object -First 1
 
     if ($zenPath) {
-        Start-Process -FilePath $zenPath
+        if ($Url) {
+            Start-Process -FilePath $zenPath -ArgumentList $Url
+        }
+        else {
+            Start-Process -FilePath $zenPath
+        }
         return
     }
 
     Write-Host "Zen Browser was not found in common install locations."
 }
 
-Open-Ollama
+function Open-FundingPips {
+    Write-Host "Opening FundingPips in Zen Browser..."
+
+    $fundingPipsUrls = @(
+        "https://platform.fundingpips.com/",
+        "https://app.fundingpips.com/"
+    )
+
+    Open-ZenBrowser -Url $fundingPipsUrls[0]
+}
+
+function Open-Journall {
+    Write-Host "Opening Journall..."
+
+    $journalRoot = "C:\Users\cnjac\Documents\Codex\2026-05-16\files-mentioned-by-the-user-krishnas\KrishnasTradingJournalApp"
+    $launcherCandidates = @(
+        (Join-Path $journalRoot "OPEN_APP_HERE.bat"),
+        (Join-Path $journalRoot "Journall App.vbs"),
+        (Join-Path $journalRoot "Journall App.bat")
+    )
+
+    $launcher = $launcherCandidates |
+        Where-Object { $_ -and (Test-Path $_) } |
+        Select-Object -First 1
+
+    if ($launcher) {
+        Start-Process -FilePath $launcher -WorkingDirectory $journalRoot
+        Start-Sleep -Seconds 2
+        return
+    }
+
+    Write-Host "Journall launcher was not found."
+}
+
+function Open-SpotifyWorryUltraSlowed {
+    Write-Host "Opening Spotify and searching Worry - ultra slowed..."
+
+    $spotifyUri = "spotify:search:worry%20ultra%20slowed"
+
+    try {
+        Start-Process $spotifyUri
+        Start-Sleep -Seconds 5
+
+        $wshell = New-Object -ComObject WScript.Shell
+        if ($wshell.AppActivate("Spotify")) {
+            Start-Sleep -Milliseconds 500
+            $wshell.SendKeys("{ENTER}")
+            Start-Sleep -Milliseconds 700
+            $wshell.SendKeys(" ")
+        }
+        else {
+            Write-Host "Spotify opened, but the window was not focused for auto-play."
+        }
+    }
+    catch {
+        Write-Host "Could not open Spotify automatically."
+    }
+}
+
 Open-TradingViewDebug
-Open-ClaudeDesktop
-Open-ZenBrowser
+Open-FundingPips
+Open-Journall
+Open-SpotifyWorryUltraSlowed
 
 Write-Host ""
-Write-Host "Trading workspace launched: Ollama, TradingView, Claude, and Zen Browser."
+Write-Host "Trading workspace launched: TradingView, FundingPips in Zen, Journall, and Spotify."

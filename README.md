@@ -5,9 +5,9 @@ A Windows-friendly Python and PowerShell launcher that listens for clap gestures
 The public version is intentionally scoped to:
 
 - TradingView
-- Claude Desktop
-- Ollama
-- Zen Browser
+- Zen Browser with FundingPips
+- Journall
+- Spotify
 
 It does not place trades, click buy/sell buttons, automate orders, or store trading credentials.
 
@@ -73,10 +73,10 @@ Example URL entry:
 
 `open_tradingview_debug.ps1` attempts to open:
 
-- Ollama local server
 - TradingView with remote debugging enabled on port `9222`
-- Claude Desktop
-- Zen Browser
+- FundingPips in Zen Browser
+- Journall from the local app folder
+- Spotify search for `worry ultra slowed`
 
 The script searches common Windows install locations and falls back gracefully if an app is not found.
 

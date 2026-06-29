@@ -9,7 +9,7 @@
   },
   "gestures": {
     "one_clap": {
-      "name": "TradingView PowerShell",
+      "name": "Trading Controller Workspace",
       "urls": [],
       "apps": [],
       "powershell_commands": [],
@@ -18,7 +18,7 @@
       ]
     },
     "two_claps": {
-      "name": "TradingView PowerShell",
+      "name": "Trading Controller Workspace",
       "urls": [],
       "apps": [],
       "powershell_commands": [],
